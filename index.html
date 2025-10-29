@@ -1,0 +1,106 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CabWizz Q&A Paste & Parse Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>CabWizz – Paste & Parse Demo</h1>
+    <p class="sub">Paste a question block → Parse → Preview → (this shows what we want in the real admin)</p>
+  </header>
+
+  <main>
+    <section class="controls">
+      <div class="row">
+        <label>Tag</label>
+        <input id="tagInput" placeholder="e.g., Payment for Fares">
+      </div>
+
+      <div class="row">
+        <label>Question Type</label>
+        <div class="tabs">
+          <button class="tab active" data-type="single">Single Choice</button>
+          <button class="tab" data-type="fib">Fill in the Blank</button>
+          <button class="tab" data-type="reading">Reading Comprehension</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <label>Paste question block</label>
+        <textarea id="pasteArea" rows="14" placeholder="Tag: Payment for Fares
+Type: Single
+Q1. According to the law, you do not have to accept which of the following as payment?
+A. Cheques
+B. Foreign currency
+C. Both cheques and foreign currency
+Correct: C"></textarea>
+      </div>
+
+      <div class="actions">
+        <button id="parseBtn">Parse</button>
+        <button id="clearBtn" class="ghost">Clear</button>
+        <span id="status"></span>
+      </div>
+    </section>
+
+    <section id="formArea">
+      <!-- Populated dynamically -->
+    </section>
+
+    <section>
+      <h2>Preview</h2>
+      <div id="preview" class="preview"></div>
+    </section>
+
+    <section class="help">
+      <details>
+        <summary>Accepted formats (click to expand)</summary>
+<pre>
+Single Choice
+-------------
+Tag: Payment for Fares
+Type: Single
+Q1. According to the law, you do not have to accept which of the following as payment?
+A. Cheques
+B. Foreign currency
+C. Both cheques and foreign currency
+Correct: C
+
+Fill in the Blank (3 blanks, 9 options)
+---------------------------------------
+Tag: Payment for Fares
+Type: Fill
+Q5. You may ask for a reasonable deposit for (1) ___, but you must take the deposit
+from the (2) ___ fare when the passenger (3) ___.
+Options: waiting / journey / meter / paid / final / wait / amount / metered / pays
+Correct: (1)=waiting (2)=metered (3)=pays
+
+Reading Comprehension
+---------------------
+Tag: Payment for Fares
+Type: Reading
+Source: TfL Driver Handbook – Section 2
+Reading extract:
+According to the law, you do not have to accept cheques or foreign currency...
+Question:
+What payment methods are you not required to accept by law?
+A. Cheques and foreign currency
+B. Cash and card
+C. Scottish and Northern Irish bank notes
+Correct: A
+</pre>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>Prototype for Pooja — no backend. Made to illustrate the intended UX and parsing rules.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
